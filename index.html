@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PakShop - Premium Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Smooth interactions */
+        html { scroll-behavior: smooth; }
+        .modal { transition: opacity 0.3s ease; }
+        
+        /* Sections Toggling */
+        .hidden-section { display: none; }
+        .block-section { display: block; }
+        
+        /* Navbar Active State */
+        .nav-active { color: #16a34a; font-weight: bold; border-bottom: 2px solid #16a34a; }
+
+        /* Animation for Hero Text */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-hero { animation: fadeInUp 1s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans flex flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                    <i class="fa-solid fa-bag-shopping text-green-600 text-3xl mr-2"></i>
+                    <span class="font-bold text-2xl text-gray-800">PakShop</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" id="nav-home" class="text-gray-600 hover:text-green-600 transition nav-active">Home</button>
+                    <button onclick="showPage('products')" id="nav-products" class="text-gray-600 hover:text-green-600 transition">Products</button>
+                    <button onclick="showPage('about')" id="nav-about" class="text-gray-600 hover:text-green-600 transition">About Us</button>
+                    <button onclick="showPage('contact')" id="nav-contact" class="text-gray-600 hover:text-green-600 transition">Contact Us</button>
+                </div>
+
+                <!-- Cart Icon -->
+                <div class="flex items-center space-x-6">
+                    <button class="relative text-gray-700 hover:text-green-600 transition" onclick="openCartModal()">
+                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow mt-16">
+
+        <!-- ================= PAGE 1: HOME (UPDATED) ================= -->
+        <section id="page-home" class="block-section">
+            
+            <!-- 1. HERO SECTION (UPDATED HEIGHT & BACKGROUND) -->
+            <div class="relative h-[600px] flex items-center justify-center text-center text-white bg-cover bg-center bg-no-repeat bg-fixed" 
+                 style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                
+                <!-- Dark Overlay for better text readability -->
+                <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+
+                <!-- Hero Content -->
+                <div class="relative z-10 px-4 max-w-4xl animate-hero">
+                    <span class="text-green-400 font-bold tracking-widest uppercase text-sm mb-2 block">New Arrivals 2025</span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                        Welcome to <span class="text-green-500">PakShop</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                        Experience the best online shopping in Pakistan. Premium brands, authentic products, and fast delivery at your doorstep.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="showPage('products')" class="bg-green-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-700 transition shadow-lg transform hover:scale-105">
+                            Shop Now
+                        </button>
+                        <button onclick="showPage('about')" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-green-800 transition">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. SHOP BY CATEGORY (NEW) -->
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Shop by Category</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Cat 1 -->
+                    <div class="group cursor-pointer text-center" onclick="showPage('products')">
+                        <div class="overflow-hidden rounded-full w-40 h-40 mx-auto border-4 border-green-100 shadow-lg mb-4">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-700 group-hover:text-green-600">Shoes</h3>
+                    </div>
+                    <!-- Cat 2 -->
+                    <div class="group cursor-pointer text-center" onclick="showPage('products')">
+                        <div class="overflow-hidden rounded-full w-40 h-40 mx-auto border-4 border-green-100 shadow-lg mb-4">
+                            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-700 group-hover:text-green-600">Watches</h3>
+                    </div>
+                    <!-- Cat 3 -->
+                    <div class="group cursor-pointer text-center" onclick="showPage('products')">
+                        <div class="overflow-hidden rounded-full w-40 h-40 mx-auto border-4 border-green-100 shadow-lg mb-4">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-700 group-hover:text-green-600">Electronics</h3>
+                    </div>
+                    <!-- Cat 4 -->
+                    <div class="group cursor-pointer text-center" onclick="showPage('products')">
+                        <div class="overflow-hidden rounded-full w-40 h-40 mx-auto border-4 border-green-100 shadow-lg mb-4">
+                            <img src="https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?w=400&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-700 group-hover:text-green-600">Fashion</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. FLASH SALE BANNER (NEW) -->
+            <div class="bg-orange-500 text-white py-12 my-8">
+                <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-6 md:mb-0 text-center md:text-left">
+                        <h2 class="text-3xl font-bold mb-2">🔥 Flash Sale - Deal of the Day!</h2>
+                        <p class="text-orange-100">Get up to 50% off on all Premium Headphones.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white text-orange-600 p-3 rounded font-bold">02<br><span class="text-xs">Hrs</span></div>
+                        <div class="bg-white text-orange-600 p-3 rounded font-bold">45<br><span class="text-xs">Mins</span></div>
+                        <div class="bg-white text-orange-600 p-3 rounded font-bold">20<br><span class="text-xs">Secs</span></div>
+                        <button onclick="showPage('products')" class="bg-gray-900 text-white px-6 py-3 rounded-lg font-bold hover:bg-gray-800 transition ml-4">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. WHY CHOOSE US (UPDATED STYLE) -->
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Why Choose PakShop?</h2>
+                    <div class="h-1 w-20 bg-green-600 mx-auto mt-2 rounded"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-8 bg-white rounded-xl shadow-md hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Fast Delivery</h3>
+                        <p class="text-gray-500">We deliver across Pakistan within 3-5 days.</p>
+                    </div>
+                    <div class="p-8 bg-white rounded-xl shadow-md hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                          <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Secure Payment</h3>
+                        <p class="text-gray-500">100% Secure payments via JazzCash, EasyPaisa & Cards.</p>
+                    </div>
+                    <div class="p-8 bg-white rounded-xl shadow-md hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">24/7 Support</h3>
+                        <p class="text-gray-500">Our team is available round the clock to help you.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. NEWSLETTER (NEW) -->
+            <div class="bg-gray-900 text-white py-16">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold mb-4">Subscribe to our Newsletter</h2>
+                    <p class="text-gray-400 mb-8">Sign up for the latest updates and exclusive offers.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed Successfully!')" class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <input type="email" placeholder="Enter your email" class="px-6 py-3 rounded-lg text-gray-800 w-full sm:w-96 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <button class="bg-green-600 px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= PAGE 2: PRODUCTS ================= -->
+        <section id="page-products" class="hidden-section max-w-7xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-gray-800">Our Collection</h2>
+            <div class="h-1 w-20 bg-green-600 mx-auto mb-10 rounded"></div>
+            
+            <div id="productContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Javascript will load products here -->
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: ABOUT US ================= -->
+        <section id="page-about" class="hidden-section max-w-7xl mx-auto px-4 py-12">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" class="w-full h-full object-cover" alt="Office">
+                    </div>
+                    <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Who We Are</h2>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            PakShop is Pakistan's leading e-commerce platform, established in 2024. Our mission is to provide high-quality products at the most affordable prices. We bridge the gap between manufacturers and customers.
+                        </p>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Starting from a small warehouse, we now serve over 10,000 customers monthly across all major cities including Karachi, Lahore, and Islamabad.
+                        </p>
+                        <button onclick="showPage('contact')" class="w-fit bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">Contact Us</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: CONTACT US ================= -->
+        <section id="page-contact" class="hidden-section max-w-7xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Get In Touch</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Contact Info -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-location-dot text-green-600 w-8"></i>
+                            <span>Main Boulevard, Gulberg III, Lahore, Pakistan</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-phone text-green-600 w-8"></i>
+                            <span>+92 300 1234567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-envelope text-green-600 w-8"></i>
+                            <span>support@pakshop.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-clock text-green-600 w-8"></i>
+                            <span>Mon - Sat: 9:00 AM - 9:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-6">Send us a Message</h3>
+                    <form onsubmit="event.preventDefault(); alert('Message Sent Successfully!');" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full border p-3 rounded focus:ring-2 focus:ring-green-500 outline-none" required>
+                        <input type="email" placeholder="Your Email" class="w-full border p-3 rounded focus:ring-2 focus:ring-green-500 outline-none" required>
+                        <textarea placeholder="Your Message" class="w-full border p-3 rounded focus:ring-2 focus:ring-green-500 outline-none h-32" required></textarea>
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded font-bold hover:bg-green-700">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-gray-300 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">PakShop</h3>
+                <p class="text-sm">The best online store for Electronics, Fashion, and more in Pakistan.</p>
+            </div>
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" onclick="showPage('home')" class="hover:text-white">Home</a></li>
+                    <li><a href="#" onclick="showPage('products')" class="hover:text-white">Products</a></li>
+                    <li><a href="#" onclick="showPage('about')" class="hover:text-white">About Us</a></li>
+                    <li><a href="#" onclick="showPage('contact')" class="hover:text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">Categories</h3>
+                <ul class="space-y-2 text-sm">
+                    <li>Men's Fashion</li>
+                    <li>Women's Fashion</li>
+                    <li>Electronics</li>
+                    <li>Watches & Shoes</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-2xl hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-2xl hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-2xl hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-8 border-t border-gray-700 pt-4 text-sm">
+            &copy; 2025 PakShop Portfolio Project. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. CART MODAL -->
+    <div id="cartModal" class="hidden-section fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center p-4 flex">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+            <div class="p-4 bg-green-600 text-white flex justify-between items-center">
+                <h3 class="text-lg font-bold">Your Shopping Cart</h3>
+                <button onclick="closeModal('cartModal')" class="text-white hover:text-gray-200"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <div id="cartItemsContainer" class="p-4 max-h-64 overflow-y-auto space-y-3">
+                <p class="text-center text-gray-500">Cart is empty</p>
+            </div>
+            <div class="p-4 border-t bg-gray-50">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>Total:</span>
+                    <span id="cartTotalMain">PKR 0</span>
+                </div>
+                <button onclick="openCheckout()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CHECKOUT MODAL -->
+    <div id="checkoutModal" class="hidden-section fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center p-2 overflow-y-auto flex">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl my-8">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h2 class="text-xl font-bold text-gray-800">Checkout & Payment</h2>
+                <button onclick="closeModal('checkoutModal')" class="text-gray-500 hover:text-red-500"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-4 border-b pb-2">Delivery Address</h3>
+                    <form id="addressForm" class="space-y-3">
+                        <input type="text" placeholder="Full Name" class="w-full border p-2 rounded focus:ring-2 focus:ring-green-500 outline-none">
+                        <input type="text" placeholder="Phone Number" class="w-full border p-2 rounded focus:ring-2 focus:ring-green-500 outline-none">
+                        <textarea placeholder="Complete Address" class="w-full border p-2 rounded focus:ring-2 focus:ring-green-500 outline-none h-24"></textarea>
+                    </form>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-4 border-b pb-2">Payment Method</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50 bg-green-50 border-green-500">
+                            <input type="radio" name="payment" value="easypaisa" checked onchange="togglePaymentFields('easypaisa')" class="mr-3">
+                            <span class="flex-1 font-bold">EasyPaisa</span>
+                        </label>
+                        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment" value="jazzcash" onchange="togglePaymentFields('jazzcash')" class="mr-3">
+                            <span class="flex-1 font-bold">JazzCash</span>
+                        </label>
+                        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment" value="card" onchange="togglePaymentFields('card')" class="mr-3">
+                            <span class="flex-1 font-bold">Card</span>
+                        </label>
+                        <label class="flex items-center p-3 border rounded cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment" value="cod" onchange="togglePaymentFields('cod')" class="mr-3">
+                            <span class="flex-1 font-bold">Cash on Delivery</span>
+                        </label>
+                    </div>
+
+                    <div id="paymentDetails" class="mt-4 p-4 bg-gray-50 rounded border">
+                        <div id="mobileWalletField">
+                            <label class="block text-sm font-bold mb-1">Mobile Account Number</label>
+                            <input type="text" placeholder="03xx-xxxxxxx" class="w-full border p-2 rounded bg-white">
+                        </div>
+                        <div id="cardFields" class="hidden-section">
+                            <label class="block text-sm font-bold mb-1">Card Details</label>
+                            <input type="text" placeholder="Card Number" class="w-full border p-2 rounded bg-white mb-2">
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="MM/YY" class="w-1/2 border p-2 rounded bg-white">
+                                <input type="text" placeholder="CVC" class="w-1/2 border p-2 rounded bg-white">
+                            </div>
+                        </div>
+                        <div id="codMessage" class="hidden-section text-sm text-gray-600">
+                            Pay Cash upon delivery.
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-between items-center pt-4 border-t">
+                        <span class="text-xl font-bold">Total: <span id="checkoutTotal" class="text-green-600">PKR 0</span></span>
+                        <button onclick="placeOrder()" class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700 font-bold shadow-lg">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- NAVIGATION LOGIC (SPA) ---
+        function showPage(pageId) {
+            document.querySelectorAll('section[id^="page-"]').forEach(sec => {
+                sec.classList.remove('block-section');
+                sec.classList.add('hidden-section');
+            });
+
+            document.getElementById('page-' + pageId).classList.remove('hidden-section');
+            document.getElementById('page-' + pageId).classList.add('block-section');
+
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('nav-active'));
+            const navBtn = document.getElementById('nav-' + pageId);
+            if(navBtn) navBtn.classList.add('nav-active');
+
+            window.scrollTo(0,0);
+        }
+
+        // --- PRODUCT DATA ---
+        const products = [
+             { id: 1, name: "Nike Air Jordan High", price: 12500, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" },
+            { id: 2, name: "Adidas Running Shoes", price: 8000, img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&q=80" },
+            { id: 3, name: "Formal Leather Shoes", price: 4500, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" },
+            { id: 4, name: "Casual White Sneakers", price: 3200, img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=80" },
+            { id: 5, name: "Luxury Analog Watch", price: 6500, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80" },
+            { id: 6, name: "Smart Fitness Band", price: 3500, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80" },
+            { id: 7, name: "Apple Watch Series 7", price: 15000, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80" },
+            { id: 8, name: "Classic Gold Watch", price: 5500, img: "https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=500&q=80" },
+            { id: 9, name: "Wireless Earbuds Pro", price: 2800, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80" },
+            { id: 10, name: "Sony Headphones", price: 4500, img: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80" },
+            { id: 11, name: "Gaming Headset RGB", price: 3800, img: "https://images.unsplash.com/photo-1599669454699-248893623440?w=500&q=80" },
+            { id: 12, name: "Bluetooth Neckband", price: 1500, img: "https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=500&q=80" },
+            { id: 13, name: "Mens Cotton Kurta", price: 2500, img: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&q=80" },
+            { id: 14, name: "Denim Jacket Blue", price: 3000, img: "https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?w=500&q=80" },
+            { id: 15, name: "Ladies Handbag", price: 2200, img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=500&q=80" },
+            { id: 16, name: "Aviator Sunglasses", price: 1200, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80" },
+        ];
+
+        let cart = [];
+
+        // RENDER PRODUCTS
+        const container = document.getElementById('productContainer');
+        container.innerHTML = products.map(p => `
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-300">
+                <img src="${p.img}" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 text-lg truncate">${p.name}</h3>
+                    <p class="text-green-600 font-bold mb-4">PKR ${p.price}</p>
+                    <button onclick="buyNow(${p.id})" class="w-full bg-gray-900 text-white py-2 rounded hover:bg-gray-700 transition">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        // CART & CHECKOUT LOGIC
+        function buyNow(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            openCartModal();
+        }
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const total = cart.reduce((acc, item) => acc + item.price, 0);
+            document.getElementById('cartTotalMain').innerText = `PKR ${total}`;
+            document.getElementById('checkoutTotal').innerText = `PKR ${total}`;
+            const list = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                list.innerHTML = '<p class="text-center text-gray-500 py-4">Cart is empty.</p>';
+            } else {
+                list.innerHTML = cart.map((item, idx) => `
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.img}" class="w-10 h-10 rounded object-cover">
+                            <div><p class="text-sm font-bold truncate w-32">${item.name}</p><p class="text-xs text-gray-500">PKR ${item.price}</p></div>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="text-red-500 text-sm hover:underline">Remove</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // MODAL TOGGLING
+        function openCartModal() {
+            document.getElementById('cartModal').style.display = 'flex';
+        }
+        function openCheckout() {
+            if (cart.length === 0) return alert("Cart Empty");
+            document.getElementById('cartModal').style.display = 'none';
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        function togglePaymentFields(method) {
+            document.getElementById('mobileWalletField').classList.add('hidden-section');
+            document.getElementById('cardFields').classList.add('hidden-section');
+            document.getElementById('codMessage').classList.add('hidden-section');
+
+            if (method === 'easypaisa' || method === 'jazzcash') document.getElementById('mobileWalletField').classList.remove('hidden-section');
+            else if (method === 'card') document.getElementById('cardFields').classList.remove('hidden-section');
+            else if (method === 'cod') document.getElementById('codMessage').classList.remove('hidden-section');
+        }
+        function placeOrder() {
+            const total = cart.reduce((acc, item) => acc + item.price, 0);
+            if (total === 0) return;
+            const btn = event.target;
+            btn.innerText = "Processing...";
+            setTimeout(() => {
+                alert(`Order Placed! Total: PKR ${total}`);
+                cart = []; updateCartUI(); closeModal('checkoutModal');
+                btn.innerText = "Confirm";
+                showPage('home');
+            }, 1500);
+        }
+
+        // INIT
+        showPage('home');
+        document.getElementById('cartModal').style.display = 'none';
+        document.getElementById('checkoutModal').style.display = 'none';
+
+    </script>
+</body>
+</html>
